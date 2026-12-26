@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal input (case_id T08: reset=0, enable=1, input_a=1, input_b=1)",1,1,PASS,Waveform t=70-80ns: output transitions HIGH at t=72ns (10ns clk + 2ns t_pd).
+T02,"Missing or empty input (synthetic case_id T17: reset=0, enable=1, input_a="""", input_b=1)",ERR_MISSING_INPUT,ERR_MISSING_INPUT,PASS,Waveform t=160-170ns: empty input_a detected without silent replacement and flagged ERR_MISSING_INPUT.
+T03,"Constraint violation (synthetic case_id T18: reset=0, enable=1, input_a=2, input_b=1)",ERR_CONSTRAINT_VIOLATION,ERR_CONSTRAINT_VIOLATION,PASS,Waveform t=170-180ns: non-binary value (input_a=2) violates 1-bit input constraint and raises ERR_CONSTRAINT_VIOLATION.
